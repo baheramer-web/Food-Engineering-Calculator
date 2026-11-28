@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Food Process Engineering Calculator</title>
+<meta name="description" content="Food Process Engineering Calculator — evaporation, heat exchangers, drying, psychrometrics, refrigeration, freezing, Heisler charts, filtration, pasteurization (AR/EN)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧪%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--tx:#12302a;--mu:#5d7770;--ac:#0f8a6d;--ac2:#e8f5f1;--bd:#d6e3df;--wn:#b4531c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1917;--card:#16262a;--tx:#e3f1ed;--mu:#8fb0a8;--ac:#35c9a2;--ac2:#173a33;--bd:#254039;--wn:#f0a36b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1917;--card:#16262a;--tx:#e3f1ed;--mu:#8fb0a8;--ac:#35c9a2;--ac2:#173a33;--bd:#254039;--wn:#f0a36b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,Cairo,system-ui,"Segoe UI",sans-serif}
+html[lang=ar] body{font-family:Cairo,Inter,"Segoe UI",Tahoma,sans-serif}
+header{background:linear-gradient(135deg,#0b5d4b,#13a37f);color:#fff;padding:18px 16px}
+header .in{max-width:1150px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+h1{margin:0;font-size:clamp(18px,4vw,28px)}header p{margin:2px 0 0;opacity:.85;font-size:13px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{font:inherit}
+.b{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 12px;border-radius:10px;cursor:pointer}
+main{max-width:1150px;margin:auto;padding:14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+nav button{white-space:nowrap;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:9px 14px;border-radius:999px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--ac)}
+label{display:block;font-size:13px;color:var(--mu);margin-top:9px}
+.row{display:flex;gap:6px;align-items:center}
+input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.u{min-width:62px;font-size:12px;color:var(--mu)}
+.res{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:10px;background:var(--ac2);margin-top:7px;cursor:pointer;align-items:center}
+.res b{color:var(--ac);direction:ltr;unicode-bidi:plaintext}.res i{font-style:normal;color:var(--mu);font-size:12px}
+.eqb{font-family:Consolas,monospace;font-size:12.5px;color:var(--tx);margin:4px 0 0;padding:8px 10px;border:1px dashed var(--ac);border-radius:10px;white-space:pre-wrap;direction:ltr;text-align:left;overflow-x:auto}
+.eq{font-family:Consolas,monospace;font-size:12.5px;color:var(--mu);margin-top:12px;white-space:pre-wrap;direction:ltr;text-align:left;overflow-x:auto}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.2);margin-top:6px}
+.ed{display:inline-flex;gap:2px;margin-inline-start:6px}.ed span{cursor:pointer;padding:0 4px;border:1px solid var(--bd);border-radius:6px;background:var(--card);font-size:12px}
+.dim{opacity:.45}.mm{margin-top:6px}.mm .gv{font-size:12px;color:var(--mu);margin:8px 0 2px}.mms{margin:8px 0 4px;padding-inline-start:22px;font-size:12.5px;line-height:1.75;direction:ltr;text-align:left}html[dir=rtl] .mms{direction:rtl;text-align:right}select.tsel{width:auto;min-width:68px;padding:7px 4px}.res small{display:block;color:var(--mu);font-size:11px;font-weight:400;text-align:end}.sy{font-family:Consolas,monospace;font-size:12px;background:var(--ac2);color:var(--ac);padding:0 7px;border-radius:6px;margin-inline-start:6px;direction:ltr;display:inline-block}
+dialog{border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);max-width:440px;width:92%}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.pr{background:var(--ac);color:#fff;border:0;padding:9px 16px;border-radius:10px;cursor:pointer;margin-top:12px;margin-inline-end:6px}
+.er{color:var(--wn);font-size:13px;margin-top:8px}
+.ch{overflow-x:auto;margin-top:12px}.ch svg{width:100%;min-width:420px;height:auto;direction:ltr}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div><h1>Food Process Engineering Calculator</h1><p id="sub"></p><span class="tag" id="mode"></span></div>
+<div class="btns"><button class="b" id="lang"></button><button class="b" id="adm"></button></div>
+</div></header>
+<main><nav id="nav"></nav><div class="grid"><div class="card" id="inp"></div><div class="card" id="out"></div></div></main>
+<footer id="ft"></footer>
+<dialog id="dlg"><div id="dbody"></div><button class="pr" style="background:var(--mu)" onclick="dlg.close()">✕</button></dialog>
+<script id="fpe-settings" type="application/json">{}</script>
+<script>
+var HASH="bb4918d56e6f4f50055cd59043a6bd49fb91ac97d6963a8b952f50928b451f82",USER="admin";
+var D={lw:2257,kins:0.04,tr:3.517,patm:101.325};
+var CL={lw:"Latent heat of vaporization (λv)|الحرارة الكامنة للتبخير (λv) (kJ/kg)",kins:"Insulation conductivity (kins)|التوصيل الحراري للعازل (kins) (W/m·K)",tr:"1 ton of refrigeration (TR)|طن التبريد TR (kW)",patm:"Atmospheric pressure (Patm)|الضغط الجوي Patm (kPa)"};
+var C=Object.assign({},D),isAdmin=false,edit=false,LY={},open={},lang=localStorage.getItem("fpe-l")||"en",cur=0,db=null;
+var TO='auto',TUN={},FACT={s:1,min:60,h:3600},TDEF={'4:t':'h','6:t':'min'};function tun(id){return TUN[cur+':'+id]||TDEF[cur+':'+id]||'s'}
+function S(s){var p=s.split("|");return lang=="ar"?p[1]||p[0]:p[0]}
+var ln=Math.log,ex=Math.exp,pw=Math.pow,PI=Math.PI,sin=Math.sin,cos=Math.cos;
+var UI={en:{sub:"Scientific calculators — evaporation, heat exchangers, drying, psychrometrics, refrigeration, freezing, Heisler charts, filtration, pasteurization",inp:"Inputs",out:"Results (tap a result to see its equation and solution map)",eq:"Equations",ro:"View only (read-only link)",ad:"Admin mode",login:"Admin login",user:"Username",pass:"Password",enter:"Sign in",bad:"Wrong username or password",out_:"Sign out",ed:"Admin panel",save:"Save constants",saved:"Saved on this device ✓ (use Export to publish for everyone)",nosave:"Could not save: only the owner account can write data.",ft:"Calculations are for engineering guidance; verify with design standards.",lay:"Edit layout: ON/OFF",sl:"Save layout",rl:"Reset layout",exp:"Export settings",expd:"Settings copied & downloaded (settings.json). Paste them into the fpe-settings block of index.html, then re-upload.",ename:"Name (English|Arabic)",eunit:"Unit",edef:"Default value"},
+ar:{sub:"حاسبات علمية للتبخير والمبادلات والتجفيف والسيكرومترية والتبريد والتجميد ومنحنيات هيسلر والترشيح والبسترة",inp:"المدخلات",out:"النتائج (اضغط على أي نتيجة لعرض معادلتها وخريطة الحل)",eq:"المعادلات",ro:"عرض فقط (رابط للقراءة فقط)",ad:"وضع الأدمن",login:"دخول الأدمن",user:"اسم المستخدم",pass:"كلمة السر",enter:"دخول",bad:"اسم المستخدم أو كلمة السر غير صحيحة",out_:"تسجيل الخروج",ed:"لوحة الأدمن",save:"حفظ الثوابت",saved:"تم الحفظ على هذا الجهاز ✓ (استخدم التصدير للنشر للجميع)",nosave:"تعذر الحفظ: فقط حساب المالك يمكنه تعديل البيانات.",ft:"الحسابات للاسترشاد الهندسي ويجب مراجعتها بالمواصفات القياسية.",lay:"تعديل الواجهة: تشغيل/إيقاف",sl:"حفظ الواجهة",rl:"إعادة الضبط",exp:"تصدير الإعدادات",expd:"تم نسخ الإعدادات وتنزيلها (settings.json). الصقها داخل كتلة fpe-settings في index.html ثم أعد الرفع.",ename:"الاسم (إنجليزي|عربي)",eunit:"الوحدة",edef:"القيمة الافتراضية"}};
+function U(k){return UI[lang][k]}
+
+/* ---------- psychrometrics ---------- */
+function pws(T){var k=T+273.15;return ex(-5800.2206/k+1.3914993-0.048640239*k+4.1764768e-5*k*k-1.4452093e-8*k*k*k+6.5459673*ln(k))/1000}
+function Wof(T,rh){var p=rh/100*pws(T);return 0.622*p/(C.patm-p)}
+function props(T,W){var P=C.patm,pwv=W*P/(0.622+W),td,q0=-60,q1=Math.max(T,0.01);for(var j=0;j<60;j++){var mm=(q0+q1)/2;if(pws(mm)>pwv)q1=mm;else q0=mm}td=(q0+q1)/2;var lo=-30,hi=T;
+ for(var i=0;i<60;i++){var m=(lo+hi)/2,ws=0.622*pws(m)/(P-pws(m)),w=((2501-2.326*m)*ws-1.006*(T-m))/(2501+1.86*T-4.186*m);if(w>W)hi=m;else lo=m}
+ return{T:T,RH:pwv/pws(T)*100,W:W,Twb:(lo+hi)/2,Tdp:td,h:1.006*T+W*(2501+1.86*T),v:0.287042*(T+273.15)*(1+1.6078*W)/P}}
+var PK=["T","RH","W","Twb","Tdp","h","v"];
+function solve(k1,a,k2,b){var x=25,y=0.01,i,g=function(p){return[p[k1]-a,p[k2]-b]},sc={T:1,RH:1,W:1e-3,Twb:1,Tdp:1,h:1,v:.01};
+ for(i=0;i<80;i++){x=Math.max(-20,Math.min(130,x));y=Math.max(1e-5,Math.min(.6,y));var p=props(x,y),r=g(p),e1=props(x+1e-4,y),e2=props(x,y+1e-6),r1=g(e1),r2=g(e2),
+  a11=(r1[0]-r[0])/1e-4,a21=(r1[1]-r[1])/1e-4,a12=(r2[0]-r[0])/1e-6,a22=(r2[1]-r[1])/1e-6,dt=a11*a22-a12*a21;if(!dt)break;
+  var dx=(r[0]*a22-r[1]*a12)/dt,dy=(a11*r[1]-a21*r[0])/dt,s=1;while(s>1e-3&&(Math.abs(dx*s)>15||Math.abs(dy*s)>.01))s/=2;x-=dx*s;y-=dy*s;if(Math.abs(dx)<1e-7&&Math.abs(dy)<1e-10)break}
+ var f=props(x,y),r=g(f);return Math.abs(r[0])/(sc[k1]||1)<1e-3&&Math.abs(r[1])/(sc[k2]||1)<1e-3?f:null}
+function adiab(T2,W2,rh3){var h=1.006*T2+W2*(2501+1.86*T2),lo=-10,hi=T2,w=function(t){return(h-1.006*t)/(2501+1.86*t)};
+ for(var i=0;i<60;i++){var m=(lo+hi)/2;if(props(m,w(m)).RH>rh3)lo=m;else hi=m}var t=(lo+hi)/2;return props(t,w(t))}
+function psy(v){var s=solve(PK[v.p1],v.v1,PK[v.p2],v.v2),r={};if(!s||v.p1==v.p2){r.err=1;return r}
+ var st=[s],path=[],pr=v.pr,P1=s,T2=v.T2,P2,P3;
+ function cool(a,T){if(T>=a.Tdp)return[props(T,a.W)];var td=props(a.Tdp,a.W),sat=props(T,Wof(T,100));path.push([[a.T,a.W],[td.T,td.W]]);path.push([[td.T,td.W],[T,sat.W]]);return[sat,1]}
+ if(pr==0){P2=props(T2,s.W);path.push([[s.T,s.W],[T2,s.W]]);st.push(P2)}
+ else if(pr==1){var c=cool(s,T2);P2=c[0];if(!c[1])path.push([[s.T,s.W],[T2,s.W]]);st.push(P2)}
+ else if(pr==2){P2=props(T2,s.W);P3=adiab(T2,s.W,v.RH3);path.push([[s.T,s.W],[T2,s.W]],[[T2,s.W],[P3.T,P3.W]]);st.push(P2,P3)}
+ else if(pr==3){var c2=cool(s,T2);P2=c2[0];if(!c2[1])path.push([[s.T,s.W],[T2,s.W]]);P3=props(v.T3,P2.W);path.push([[P2.T,P2.W],[v.T3,P2.W]]);st.push(P2,P3)}
+ else{P2=props(s.T,Wof(s.T,v.RH3));path.push([[s.T,s.W],[s.T,P2.W]]);st.push(P2)}
+ st.forEach(function(p,i){PK.forEach(function(k){r[k+(i+1)]=p[k]})});
+ r.dh=st.length>1?st[st.length-1].h-s.h:null;r.dW=st.length>1?st[st.length-1].W-s.W:null;r.st=st;r.path=path;return r}
+function psyDraw(v,r){if(r.err||!r.st)return"";var W=560,H=340,ml=44,mb=30,mt=10,mr=10,T0=-5,T1=125,Wm=0.1,X=function(t){return ml+(t-T0)/(T1-T0)*(W-ml-mr)},Y=function(w){return H-mb-w/Wm*(H-mb-mt)},o='<svg viewBox="0 0 '+W+' '+H+'" font-size="10" fill="var(--mu)">';
+ for(var t=0;t<=120;t+=10)o+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--bd)"/><text x="'+X(t)+'" y="'+(H-14)+'" text-anchor="middle">'+t+'</text>';
+ for(var w=0;w<=Wm+1e-9;w+=.01)o+='<line y1="'+Y(w)+'" y2="'+Y(w)+'" x1="'+ml+'" x2="'+(W-mr)+'" stroke="var(--bd)"/><text x="4" y="'+(Y(w)+3)+'">'+w.toFixed(2)+'</text>';
+ for(var rh=10;rh<=100;rh+=10){var d="";for(var t=T0;t<=T1;t++){var ww=Wof(t,rh);if(ww>Wm)break;d+=(d?"L":"M")+X(t)+" "+Y(ww)}o+='<path d="'+d+'" fill="none" stroke="'+(rh==100?"var(--ac)":"var(--mu)")+'" stroke-width="'+(rh==100?1.6:.8)+'"/>'}
+ o+='<text x="'+(W/2)+'" y="'+(H-2)+'" text-anchor="middle">Tdb °C</text><text x="12" y="10">W kg/kg</text>';
+ r.path.forEach(function(p){o+='<polyline fill="none" stroke="var(--wn)" stroke-width="2.4" points="'+p.map(function(q){return X(q[0])+","+Y(q[1])}).join(" ")+'"/>'});
+ r.st.forEach(function(p,i){o+='<circle cx="'+X(p.T)+'" cy="'+Y(p.W)+'" r="5" fill="var(--ac)"/><text x="'+(X(p.T)+7)+'" y="'+(Y(p.W)-6)+'" fill="var(--tx)" font-size="12" font-weight="700">'+(i+1)+'</text>'});return o+"</svg>"}
+
+/* ---------- Heisler (one-term series) ---------- */
+function J0(x){var s=0,t=1;for(var k=0;k<30;k++){s+=t;t*=-(x*x/4)/((k+1)*(k+1))}return s}
+function J1(x){var s=0,t=x/2;for(var k=0;k<30;k++){s+=t;t*=-(x*x/4)/((k+1)*(k+2))}return s}
+function lam(sh,Bi){Bi=Math.min(Bi,1e6);var f=[function(l){return l*Math.tan(l)-Bi},function(l){return l*J1(l)/J0(l)-Bi},function(l){return 1-l/Math.tan(l)-Bi}][sh],hi=[PI/2,2.404825,PI][sh]-1e-9,lo=1e-9;
+ for(var i=0;i<80;i++){var m=(lo+hi)/2;if(f(m)>0)hi=m;else lo=m}return(lo+hi)/2}
+function c1(sh,l){return sh==0?4*sin(l)/(2*l+sin(2*l)):sh==1?2*J1(l)/(l*(J0(l)*J0(l)+J1(l)*J1(l))):4*(sin(l)-l*cos(l))/(2*l-sin(2*l))}
+function pf(sh,l,r){return sh==0?cos(l*r):sh==1?J0(l*r):(r<1e-9?1:sin(l*r)/(l*r))}
+function heis(v){var al=v.k/(v.rho*v.cp),Fo=al*v.t/(v.L*v.L),Bi=v.h*v.L/v.k,r={al:al,Fo:Fo,Bi:Bi},dT=v.Ti-v.Tinf,th,thp,tt;
+ var Lc=[v.L,v.L/2,v.L/3][v.sh],Bic=v.h*Lc/v.k;r.Bic=Bic;
+ if(Bic<0.1){r.reg=lang=="ar"?"مجمّع (Bi<0.1)":"Lumped (Bi<0.1)";var kk=v.h/(v.rho*v.cp*Lc);th=ex(-kk*v.t);thp=th;r.tt=v.Tt!=v.Tinf?-ln((v.Tt-v.Tinf)/dT)/kk:null;r.l=null;r.C1=null}
+ else{var B=Bi>40?1e6:Bi,l=lam(v.sh,B),C1=c1(v.sh,l);r.reg=Bi>40?(lang=="ar"?"Bi>40: السطح عند حرارة الوسط (h→∞)":"Bi>40: surface at T∞ (h→∞)"):(lang=="ar"?"هيسلر (0.1≤Bi≤40)":"Heisler (0.1≤Bi≤40)");r.l=l;r.C1=C1;th=C1*ex(-l*l*Fo);thp=th*pf(v.sh,l,v.rr);var tf=-ln(((v.Tt-v.Tinf)/dT)/C1)/(l*l);r.tt=tf*v.L*v.L/al;r.ok=Fo>0.2?1:0}
+ r.th0=th;r.Tc=v.Tinf+dT*th;r.Tp=v.Tinf+dT*thp;return r}
+function heisDraw(v,r){var W=560,H=320,ml=44,mb=30,mt=10,mr=10,X=function(f){return ml+f/3*(W-ml-mr)},Y=function(y){return H-mb-y*(H-mb-mt)},o='<svg viewBox="0 0 '+W+' '+H+'" font-size="10" fill="var(--mu)">';
+ for(var f=0;f<=3;f+=.5)o+='<line x1="'+X(f)+'" x2="'+X(f)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--bd)"/><text x="'+X(f)+'" y="'+(H-14)+'" text-anchor="middle">'+f+'</text>';
+ for(var y=0;y<=1.001;y+=.2)o+='<line y1="'+Y(y)+'" y2="'+Y(y)+'" x1="'+ml+'" x2="'+(W-mr)+'" stroke="var(--bd)"/><text x="8" y="'+(Y(y)+3)+'">'+y.toFixed(1)+'</text>';
+ [.1,.5,1,2,5,10,40].forEach(function(B,i){var l=lam(v.sh,B),C=c1(v.sh,l),d="";for(var f=.2;f<=3.001;f+=.1)d+=(d?"L":"M")+X(f)+" "+Y(C*ex(-l*l*f));o+='<path d="'+d+'" fill="none" stroke="var(--ac)" stroke-width="1" opacity="'+(.35+i*.09)+'"/><text x="'+(X(.2)+4)+'" y="'+(Y(C*ex(-l*l*.2))-3)+'">Bi='+B+'</text>'});
+ o+='<text x="'+(W/2)+'" y="'+(H-2)+'" text-anchor="middle">Fo = αt/L²</text><text x="12" y="10">θ₀ = (T₀−T∞)/(Ti−T∞)</text>';
+ if(r.Fo<=3&&r.th0>=0)o+='<circle cx="'+X(r.Fo)+'" cy="'+Y(Math.min(1,r.th0))+'" r="6" fill="var(--wn)"/>';return o+"</svg>"}
+
+/* ---------- modules: f=[id,"en|ar",default,unit,options], o=[id,"en|ar",unit,equation] ---------- */
+var M=[
+{n:"Evaporation|التبخير",f:[["F","Feed rate|معدل التغذية",0.3,"kg/s"],["xf","Feed solids|المواد الصلبة في التغذية",10,"%"],["xp","Product solids|المواد الصلبة في المنتج",50,"%"],["Tf","Feed temperature|حرارة التغذية",25,"°C"],["Tb","Boiling temperature|درجة الغليان",60,"°C"],["cp","Feed specific heat|الحرارة النوعية للتغذية",3.9,"kJ/kg·K"],["ls","Steam latent heat|الحرارة الكامنة للبخار",2257,"kJ/kg"],["Ts","Steam temperature|حرارة البخار",100,"°C"],["U","Overall U|معامل انتقال الحرارة الكلي",2000,"W/m²·K"]],
+o:[["P","Final product rate|معدل المنتج النهائي","kg/s","P = F·xF/xP = {F}×{xf}/{xp}\n(من F = V + P و F·xF = P·xP)"],["E","Water evaporated|الرطوبة المتبخرة","kg/s","E = F − P = {F} − {P}"],["Q","Heat required|كمية الحرارة اللازمة","kW","Q̇ = F·cp·(Tb−TF) + E·λv\n= {F}×{cp}×({Tb}−{Tf}) + {E}×{lw}"],["S","Steam consumption|استهلاك البخار","kg/s","ṁs = Q̇/λs = {Q}/{ls}"],["eco","Steam economy|الاقتصاد البخاري","kg/kg","SE = E/ṁs = {E}/{S}"],["A","Evaporator area|مساحة المبخر","m²","A = Q̇/(U·(Ts−Tb)) = {Q}×1000/({U}×({Ts}−{Tb}))"]],
+c:function(v){var P=v.F*v.xf/v.xp,E=v.F-P,Q=v.F*v.cp*(v.Tb-v.Tf)+E*C.lw,S=Q/v.ls;return{P:P,E:E,Q:Q,S:S,eco:E/S,A:Q*1000/(v.U*(v.Ts-v.Tb))}}},
+{n:"Heat Exchanger|المبادل الحراري",f:[["Q","Heat duty|الحمل الحراري",100,"kW"],["U","Overall U|معامل انتقال الحرارة الكلي",1500,"W/m²·K"],["fl","Flow type|نوع السريان",0,"",["Counter-current|عكسي","Parallel|متوازي"]],["h1","Hot in|دخول الساخن",90,"°C"],["h2","Hot out|خروج الساخن",60,"°C"],["c1","Cold in|دخول البارد",20,"°C"],["c2","Cold out|خروج البارد",50,"°C"],["Ap","Plate area|مساحة اللوح",0.5,"m²"],["d","Tube diameter|قطر الأنبوب",0.025,"m"],["n","No. of tubes|عدد الأنابيب",20,""],["mh","Hot flow|معدل سريان الساخن",0.8,"kg/s"],["cph","Hot cp|حرارة نوعية للساخن",4.18,"kJ/kg·K"],["cpc","Cold cp|حرارة نوعية للبارد",4.18,"kJ/kg·K"],["hi","Inside h|معامل داخلي",3000,"W/m²·K"],["ho","Outside h|معامل خارجي",3000,"W/m²·K"],["xw","Wall thickness|سمك الجدار",0.0006,"m"],["kw","Wall k|توصيل الجدار",16,"W/m·K"],["Rf","Fouling resistance|مقاومة الترسبات",0.0001,"m²K/W"]],
+o:[["a","ΔT₁|ΔT₁","K","Counter: ΔT₁ = Th,in − Tc,out ; Parallel: ΔT₁ = Th,in − Tc,in\nΔT₁ = {a}"],["b","ΔT₂|ΔT₂","K","Counter: ΔT₂ = Th,out − Tc,in ; Parallel: ΔT₂ = Th,out − Tc,out\nΔT₂ = {b}"],["L","LMTD|متوسط الفرق اللوغاريتمي LMTD","K","LMTD = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂)\n= ({a} − {b})/ln({a}/{b})"],["A","Heat transfer area|مساحة التبادل الحراري","m²","A = Q̇/(U·LMTD) = {Q}×1000/({U}×{L})"],["N","Number of plates|عدد الألواح","","Np = ⌈A/Ap⌉ + 2 = ⌈{A}/{Ap}⌉ + 2"],["len","Tube length|طول الأنبوب","m","ℓ = A/(π·d·nt) = {A}/(π×{d}×{n})"],["Qh","Hot-side duty|حمل الساخن","kW","Q̇hot = ṁh·cp,h·(Th,in − Th,out) = {mh}×{cph}×({h1}−{h2})"],["mc","Cold flow required|سريان البارد اللازم","kg/s","ṁc = Q̇/(cp,c·(Tc,out − Tc,in)) = {Q}/({cpc}×({c2}−{c1}))"],["Uc","U from resistances|U من المقاومات","W/m²·K","1/Ucalc = 1/hc,i + xw/kw + Rf + 1/hc,o\nUcalc = 1/(1/{hi} + {xw}/{kw} + {Rf} + 1/{ho})"]],
+c:function(v){var a=v.fl==0?v.h1-v.c2:v.h1-v.c1,b=v.fl==0?v.h2-v.c1:v.h2-v.c2,L=a==b?a:(a-b)/ln(a/b),A=v.Q*1000/(v.U*L);return{a:a,b:b,L:L,A:A,N:Math.ceil(A/v.Ap)+2,len:A/(PI*v.d*v.n),Qh:v.mh*v.cph*(v.h1-v.h2),mc:v.Q/(v.cpc*(v.c2-v.c1)),Uc:1/(1/v.hi+v.xw/v.kw+v.Rf+1/v.ho)}}},
+{n:"Drying|التجفيف",f:[["W","Fresh mass|وزن المادة الطازجة",100,"kg"],["Mi","Initial moisture (w.b.)|الرطوبة الابتدائية (أساس رطب)",80,"%"],["Mf","Final moisture (w.b.)|الرطوبة النهائية (أساس رطب)",10,"%"],["A","Drying area|مساحة التجفيف",5,"m²"],["Rc","Constant rate|معدل التجفيف الثابت",3.3e-4,"kg/m²·s"],["Xc","Critical moisture (d.b.)|الرطوبة الحرجة (أساس جاف)",1.5,"kg/kg"],["Xe","Equilibrium moisture (d.b.)|رطوبة الاتزان (أساس جاف)",0.05,"kg/kg"],["V0","Initial volume|الحجم الابتدائي",0.1,"m³"],["V","Final volume|الحجم النهائي",0.04,"m³"],["Wd","Dry sample mass|وزن العينة الجافة",0.01,"kg"],["Wr","Rehydrated mass|وزن العينة بعد الإرجاع",0.035,"kg"],["cvd","Conversion direction|اتجاه التحويل",0,"",["Wet basis % → dry basis|من أساس رطب % إلى أساس جاف","Dry basis kg/kg → wet basis|من أساس جاف kg/kg إلى أساس رطب"]],["cv","Moisture value to convert|قيمة الرطوبة المراد تحويلها",75,"% or kg/kg"],["bf","Fresh material amount|كمية المادة الطازجة",1,"kg"],["bd","Dried material amount|كمية المادة المجففة",1,"kg"]],
+o:[["Xi","Initial moisture d.b.|الرطوبة الابتدائية أساس جاف","kg/kg","X₁ = M₁/(100 − M₁) = {Mi}/(100 − {Mi})"],["Xf","Final moisture d.b.|الرطوبة النهائية أساس جاف","kg/kg","X₂ = M₂/(100 − M₂) = {Mf}/(100 − {Mf})\nM = 100·X/(1 + X)  (inverse conversion)"],["cvr1","Converted: dry basis|المحتوى الرطوبي المحوَّل (أساس جاف)","kg/kg","X = M/(100 − M) = {cv}/(100 − {cv})  [M in %]"],["cvr2","Converted: wet basis|المحتوى الرطوبي المحوَّل (أساس رطب)","%","M = 100·X/(1 + X) = 100×{cv}/(1 + {cv})  [X in kg/kg]"],["w1","Water removed from the fresh amount|الرطوبة المتبخرة من كمية المادة الطازجة","kg","mw₁ = B₁·(M₁ − M₂)/(100 − M₂) = {bf}×({Mi}−{Mf})/(100−{Mf})"],["w2","Water removed for the dried amount|الرطوبة المتبخرة لكمية المادة المجففة","kg","mw₂ = B₂·(M₁ − M₂)/(100 − M₁) = {bd}×({Mi}−{Mf})/(100−{Mi})"],["Wp","Dried product|وزن المنتج المجفف","kg","m₂ = m₁·(100 − M₁)/(100 − M₂)"],["Wrem","Water removed (total)|إجمالي الرطوبة المتبخرة","kg","mw = m₁ − m₂ = {W} − {Wp}"],["tc","Constant-rate time|زمن المعدل الثابت","s","tc = ms·(X₁ − Xc)/(A·Rc) ; ms = m₁·(100 − M₁)/100"],["tf","Falling-rate time|زمن المعدل المتناقص","s","tf = ms·(Xc − Xe)/(A·Rc)·ln[(Xc − Xe)/(X₂ − Xe)]"],["tt","Total drying time|الزمن الكلي للتجفيف","s","t = tc + tf = {tc} + {tf}"],["dr","Drying ratio (fresh:dried)|نسبة التجفيف","","DR = m₁/m₂ = {W}/{Wp}"],["yl","Yield|نسبة العائد النهائي","%","Y = m₂/m₁ × 100 = {Wp}/{W}×100"],["sh","Volume shrinkage|نسبة الانكماش الحجمي","%","SV = (V₁ − V₂)/V₁ × 100 = ({V0} − {V})/{V0}×100"],["rr","Rehydration ratio|نسبة التشرب","","RR = mr/md = {Wr}/{Wd}"]],
+c:function(v){var mi=v.Mi/100,mf=v.Mf/100,Xi=mi/(1-mi),Xf=mf/(1-mf),Ws=v.W*(1-mi),Wp=Ws/(1-mf),tc=Xi>v.Xc?Ws*(Xi-v.Xc)/(v.A*v.Rc):0,xc=Math.min(v.Xc,Xi),tf=Ws*(xc-v.Xe)/(v.A*v.Rc)*ln((xc-v.Xe)/(Xf-v.Xe));return{Xi:Xi,Xf:Xf,w1:v.bf*(mi-mf)/(1-mf),w2:v.bd*(mi-mf)/(1-mi),cvr1:v.cvd==0?v.cv/(100-v.cv):null,cvr2:v.cvd==1?100*v.cv/(1+v.cv):null,Wp:Wp,Wrem:v.W-Wp,tc:tc,tf:tf,tt:tc+tf,dr:v.W/Wp,yl:Wp/v.W*100,sh:(v.V0-v.V)/v.V0*100,rr:v.Wr/v.Wd}}},
+{n:"Psychrometrics|السيكرومترية (الهواء)",f:[["p1","Property 1|الخاصية الأولى",0,"",["Tdb|حرارة الهواء الجاف Tdb","RH|الرطوبة النسبية RH","W|نسبة الرطوبة W","Twb|حرارة البصلة الرطبة Twb","Tdp|نقطة الندى Tdp","h|الإنثالبي h","v|الحجم النوعي v"]],["v1","Value 1|القيمة 1",30,""],["p2","Property 2|الخاصية الثانية",1,"",["Tdb|حرارة الهواء الجاف Tdb","RH|الرطوبة النسبية RH","W|نسبة الرطوبة W","Twb|حرارة البصلة الرطبة Twb","Tdp|نقطة الندى Tdp","h|الإنثالبي h","v|الحجم النوعي v"]],["v2","Value 2|القيمة 2",40,""],["pr","Process|العملية",2,"",["Heating|تسخين","Cooling / dehumidifying|تبريد / إزالة رطوبة","Drying (heat + adiabatic)|تجفيف (تسخين ثم تشبع أديباتي)","Reheating (cool + reheat)|إعادة تسخين","Rehumidifying|إعادة ترطيب"]],["T2","Target temp T₂|الحرارة المستهدفة T₂",60,"°C"],["RH3","Target RH|الرطوبة النسبية المستهدفة",80,"%"],["T3","Reheat temp T₃|حرارة إعادة التسخين T₃",35,"°C"]],
+o:(function(){var a=[],nm={T:"Tdb|حرارة الهواء الجاف",RH:"RH|الرطوبة النسبية",W:"W|نسبة الرطوبة",Twb:"Twb|حرارة البصلة الرطبة",Tdp:"Tdp|نقطة الندى",h:"h|الإنثالبي",v:"v|الحجم النوعي"},un={T:"°C",RH:"%",W:"kg/kg",Twb:"°C",Tdp:"°C",h:"kJ/kg",v:"m³/kg"},eq={T:"Tdb: given or solved from the two inputs",RH:"φ = pw/pws(Tdb)×100 ; pws from ASHRAE/Hyland–Wexler (0–200 °C)",W:"W = 0.622·pw/(P − pw)",Twb:"W = [(2501 − 2.326Twb)·Ws(Twb) − 1.006(Tdb − Twb)] / (2501 + 1.86Tdb − 4.186Twb)",Tdp:"Tdp: temperature where pws(Tdp) = pw",h:"h = 1.006·Tdb + W·(2501 + 1.86·Tdb)",v:"v = 0.287042·(Tdb+273.15)·(1 + 1.6078·W)/P"};
+ for(var i=1;i<=3;i++)PK.forEach(function(k){a.push([k+i,nm[k].split("|")[0]+" ("+i+")|"+nm[k].split("|")[1]+" ("+i+")",un[k],"State "+i+": "+eq[k]+"\n= {"+k+i+"}"])});
+ a.push(["dh","Δh (total)|Δh الكلي","kJ/kg","Δh = h_last − h₁ = heat added (+) or removed (−) per kg dry air"],["dW","ΔW (total)|ΔW الكلي","kg/kg","ΔW = W_last − W₁"]);return a})(),
+c:function(v){return psy(v)},d:psyDraw},
+{n:"Refrigeration|التبريد",f:[["m","Product mass|كتلة المنتج",5000,"kg"],["cp","Specific heat|الحرارة النوعية",3.6,"kJ/kg·K"],["Ti","Initial temp|الحرارة الابتدائية",25,"°C"],["Tf","Final temp|الحرارة النهائية",4,"°C"],["t","Target time|الزمن المطلوب",36000,"s"],["cap","Available capacity|القدرة المتاحة",8,"kW"],["h1","h₁ comp. inlet|إنثالبي دخول الضاغط",400,"kJ/kg"],["h2","h₂ comp. outlet|إنثالبي خروج الضاغط",440,"kJ/kg"],["h4","h₄ evap. inlet|إنثالبي دخول المبخر",250,"kJ/kg"],["dT","Wall ΔT|فرق الحرارة عبر الحائط",30,"K"],["q","Allowed heat flux|الفقد الحراري المسموح",10,"W/m²"],["hi","Inside h|معامل داخلي",8,"W/m²·K"],["ho","Outside h|معامل خارجي",25,"W/m²·K"],["xi","Insulation thickness (given)|سمك العزل المفروض",0.1,"m"],["Aw","Wall area|مساحة الحائط",100,"m²"]],
+o:[["Q","Total heat to remove|كمية الحرارة الكلية","kJ","Q = m·cp·(Ti − Tfin) = {m}×{cp}×({Ti} − {Tf})"],["ld","Cooling load|حمل التبريد","kW","Q̇ = Q/treq = {Q}/{t}"],["md","Refrigerant flow|معدل سريان سائل التبريد","kg/s","ṁr = Q̇/(h₁ − h₄) = {ld}/({h1} − {h4})"],["Wk","Compressor power|قدرة الضاغط","kW","Ẇ = ṁr·(h₂ − h₁) = {md}×({h2} − {h1})"],["cop","COP|معامل الأداء COP","","COP = Q̇/Ẇ = {ld}/{Wk}"],["tm","Total cooling time|زمن التبريد الكلي","s","t = Q/Q̇cap = {Q}/{cap}"],["x","Insulation thickness|سمك العزل اللازم","m","xreq = kins·(ΔT/q″ − 1/hc,i − 1/hc,o)\n= {kins}×({dT}/{q} − 1/{hi} − 1/{ho})"],["U","Wall U|معامل انتقال الجدار U","W/m²·K","U = 1/Rtotal = 1/(1/hc,i + x/kins + 1/hc,o)"],["Qw","Wall heat gain|الحرارة المكتسبة عبر الجدار","W","Q̇w = U·A·ΔT = {U}×{Aw}×{dT}"],["TR","Refrigeration rating (non-SI, 1 TR = 3.517 kW)|السعة بوحدة طن تبريد (غير SI، 1 TR = 3.517 kW)","TR","TR = Q̇/3.517 = {ld}/{tr}"]],
+c:function(v){var Q=v.m*v.cp*(v.Ti-v.Tf),ld=Q/v.t,md=ld/(v.h1-v.h4),W=md*(v.h2-v.h1),U=1/(1/v.hi+v.xi/C.kins+1/v.ho);v.kins=C.kins;v.tr=C.tr;return{Q:Q,ld:ld,md:md,Wk:W,cop:ld/W,tm:Q/v.cap,x:Math.max(0,C.kins*(v.dT/v.q-1/v.hi-1/v.ho)),U:U,Qw:U*v.Aw*v.dT,TR:ld/C.tr}}},
+{n:"Freezing|التجميد",f:[["m","Product mass|كتلة المنتج",1000,"kg"],["cpu","cp unfrozen|الحرارة النوعية قبل التجمد",3.35,"kJ/kg·K"],["cpf","cp frozen|الحرارة النوعية بعد التجمد",1.76,"kJ/kg·K"],["Ti","Initial temp|الحرارة الابتدائية",10,"°C"],["Tf","Freezing point|نقطة التجمد",-2.8,"°C"],["Tfn","Final temp|الحرارة النهائية",-18,"°C"],["Lp","Latent heat of product|الحرارة الكامنة للمنتج",250,"kJ/kg"],["sh","Shape|الشكل",0,"",["Slab|لوح","Cylinder|أسطوانة","Sphere|كرة"]],["a","Thickness / diameter|السمك أو القطر",0.05,"m"],["Ta","Air temp|حرارة الهواء",-30,"°C"],["h","Surface h|معامل السطح",25,"W/m²·K"],["k","k frozen|توصيل المجمد",1.1,"W/m·K"],["rho","Density|الكثافة",1050,"kg/m³"]],
+o:[["Q1","Q₁ sensible (above freezing)|Q₁ حرارة محسوسة قبل التجمد","kJ","Q₁ = m·cp,u·(Ti − Tfp) = {m}×{cpu}×({Ti} − {Tf})"],["Q2","Q₂ latent|Q₂ الحرارة الكامنة","kJ","Q₂ = m·λf = {m}×{Lp}"],["Q3","Q₃ sensible (below freezing)|Q₃ حرارة محسوسة بعد التجمد","kJ","Q₃ = m·cp,f·(Tfp − Tst) = {m}×{cpf}×({Tf} − {Tfn})"],["Qt","Total heat load|الحمل الحراري الكلي","kJ","Q = Q₁ + Q₂ + Q₃ = {Q1} + {Q2} + {Q3}"],["t","Freezing time (Plank)|زمن التجميد (بلانك)","s","t = ρ·λf/(Tfp − T∞) · (Pg·a/hc + Rg·a²/k)\nSlab Pg=1/2 Rg=1/8 | Cylinder 1/4, 1/16 | Sphere 1/6, 1/24 (a = full thickness / diameter)"],["ld","Average load|متوسط الحمل","kW","Q̇ = Q/t = {Qt}/{t}"]],
+c:function(v){var Q1=v.m*v.cpu*(v.Ti-v.Tf),Q2=v.m*v.Lp,Q3=v.m*v.cpf*(v.Tf-v.Tfn),Qt=Q1+Q2+Q3,P=[.5,.25,1/6][v.sh],R=[1/8,1/16,1/24][v.sh],t=v.rho*v.Lp*1000/(v.Tf-v.Ta)*(P*v.a/v.h+R*v.a*v.a/v.k);return{Q1:Q1,Q2:Q2,Q3:Q3,Qt:Qt,t:t,ld:Qt/t}}},
+{n:"Heisler / Biot|منحنيات هيسلر (رقم بيوت)",f:[["sh","Shape|الشكل",0,"",["Slab (half thickness)|لوح (نصف السمك)","Cylinder (radius)|أسطوانة (نصف القطر)","Sphere (radius)|كرة (نصف القطر)"]],["L","Half-thickness / radius r₀|نصف السمك / نصف القطر r₀",0.025,"m"],["k","Thermal conductivity|التوصيل الحراري",0.5,"W/m·K"],["rho","Density|الكثافة",1000,"kg/m³"],["cp","Specific heat|الحرارة النوعية",3600,"J/kg·K"],["h","Surface h|معامل انتقال الحرارة",100,"W/m²·K"],["Ti","Initial temp|الحرارة الابتدائية",25,"°C"],["Tinf","Medium temp T∞|حرارة الوسط",-5,"°C"],["t","Time|الزمن",1800,"s"],["rr","Position r/r₀|الموضع r/r₀",1,"0–1"],["Tt","Target center temp|الحرارة المستهدفة للمركز",0,"°C"]],
+o:[["Bi","Biot number (hc·r₀/k)|رقم بيوت","","Bi = hc·r₀/k = {h}×{L}/{k}"],["reg","Regime|الحالة","","Bi < 0.1: lumped  θ = exp(−hc·A·t/ρVcp)\n0.1 ≤ Bi ≤ 40: Heisler / series\nBi > 40: hc→∞, surface = T∞"],["al","Diffusivity α|الانتشارية الحرارية","m²/s","α = k/(ρ·cp) = {k}/({rho}×{cp})"],["Fo","Fourier number|رقم فورييه","","Fo = α·t/r₀²"],["l","λ₁ root|الجذر λ₁","","slab: λtanλ = Bi ; cylinder: λJ₁(λ)/J₀(λ) = Bi ; sphere: 1 − λcotλ = Bi"],["th0","θ₀ center|θ₀ المركز","","θ₀ = C₁·exp(−λ₁²·Fo)  (valid for Fo > 0.2)"],["Tc","Center temp|حرارة المركز","°C","T₀ = T∞ + θ₀·(Ti − T∞)"],["Tp","Temp at r/r₀|الحرارة عند r/r₀","°C","θ = θ₀·cos(λ r/r₀) | J₀(λ r/r₀) | sin(λ r/r₀)/(λ r/r₀)"],["tt","Time to target (center)|زمن بلوغ الحرارة المستهدفة","s","Fo = −ln[θ/C₁]/λ₁² ; tT = Fo·r₀²/α"]],
+c:function(v){return heis(v)},d:heisDraw},
+{n:"Filtration|الترشيح",f:[["mu","Viscosity μ|اللزوجة",0.001,"Pa·s"],["rp","Specific cake resistance r'|المقاومة النوعية للكعكة",1e12,"1/m²"],["S","Solids vol. ratio S|نسبة حجم الصلب إلى الراشح",0.02,"m³/m³"],["Lm","Medium thickness L|السمك المكافئ لوسط الترشيح",0.002,"m"],["A","Filter area|مساحة المرشح",2,"m²"],["dP","Pressure drop (const-P)|فرق الضغط (ثابت)",200000,"Pa"],["V","Filtrate volume|حجم الراشح",1,"m³"],["q","Flow rate (const-rate)|معدل السريان (ثابت)",0.01,"m³/s"]],
+o:[["Lc","Cake thickness Lc|سمك الكعكة","m","Lc = S·V/A = {S}×{V}/{A}"],["R","Total resistance R|المقاومة الكلية","Pa·s/m","R = μ·r'·(Lc + L) = {mu}×{rp}×({Lc} + {Lm})"],["K","K = μ·r'·S|K","Pa·s/m²","K = μ·r'·S (= μ·α·c)"],["t","Filtration time (const-P)|زمن الترشيح (ضغط ثابت)","s","t = [μr'S/(2A²ΔP)]·V² + [μr'L/(AΔP)]·V = K·V²/(2A²ΔP) + …"],["qf","Initial rate A·ΔP/R|معدل الترشيح","m³/s","qf = A·ΔP/R = {A}×{dP}/{R}"],["qv","Rate at V (const-P)|المعدل عند V","m³/s","qf = A²·ΔP/(K·V) = {A}²×{dP}/({K}×{V})"],["dP2","ΔP at end (const-rate)|الضغط عند النهاية (معدل ثابت)","Pa","ΔP = μr'S·qf²·t/A² + μr'L·qf/A ; t = V/qf"]],
+c:function(v){var Lc=v.S*v.V/v.A,R=v.mu*v.rp*(Lc+v.Lm),K=v.mu*v.rp*v.S,t=K*v.V*v.V/(2*v.A*v.A*v.dP)+v.mu*v.rp*v.Lm*v.V/(v.A*v.dP),tq=v.V/v.q;return{Lc:Lc,R:R,K:K,t:t,qf:v.A*v.dP/R,qv:v.A*v.A*v.dP/(K*v.V),dP2:K*v.q*v.q*tq/(v.A*v.A)+v.mu*v.rp*v.Lm*v.q/v.A}}},
+{n:"Pasteurization & Heating|البسترة والتسخين",f:[["m","Mass|الكتلة",500,"kg"],["cp","Specific heat|الحرارة النوعية",3.9,"kJ/kg·K"],["Ti","Initial temp|الحرارة الابتدائية",5,"°C"],["Tp","Process temp|حرارة المعاملة",72,"°C"],["P","Heater power|قدرة المسخن",50,"kW"],["U","U|معامل الانتقال الكلي",800,"W/m²·K"],["A","Area|المساحة",3,"m²"],["Ts","Heating medium temp|حرارة وسط التسخين",95,"°C"],["D","D at Tref|قيمة D عند Tref",12,"s"],["Tr","Tref|حرارة المرجع",72,"°C"],["z","z-value|قيمة z",6,"°C"],["n","Log reductions|عدد دورات الخفض",5,""],["ls","Steam latent heat|الحرارة الكامنة للبخار",2257,"kJ/kg"],["xq","Steam quality (dryness)|جودة البخار",0.95,"0–1"],["Treg","Regeneration temp|حرارة التنشيط",62,"°C"],["qf","Flow rate|معدل السريان",0.00139,"m³/s"],["dt","Holding tube dia.|قطر أنبوب الحجز",0.038,"m"],["th","Holding time|زمن الحجز",15,"s"]],
+o:[["Q","Heat required|كمية الحرارة اللازمة","kJ","Q = m·cp·(Tp − Ti) = {m}×{cp}×({Tp} − {Ti})"],["tp","Heating time (power)|زمن التسخين (القدرة)","s","t = Q/Q̇h = {Q}/{P}"],["tU","Heating time (U·A)|زمن التسخين (U·A)","s","t = (m·cp/UA)·ln[(Ts − Ti)/(Ts − Tp)]"],["Dt","D at process temp|قيمة D عند حرارة المعاملة","s","D(T) = D·10^((Tref − T)/z)"],["F","Holding time (F)|زمن البسترة (التثبيت)","s","F = n·D(T) = {n}×{Dt}"],["st","Steam required|البخار اللازم","kg","ms = Q/(xs·λs) = {Q}/({xq}×{ls})"],["ef","Regeneration efficiency|كفاءة التنشيط","%","η = (Treg − Ti)/(Tp − Ti)×100"],["vel","Velocity in tube|السرعة في الأنبوب","m/s","u = V̇/(π·d²/4)"],["len","Holding tube length|طول أنبوب الحجز","m","ℓ = u·th = {vel}×{th}"]],
+c:function(v){var Q=v.m*v.cp*(v.Tp-v.Ti),Dt=v.D*pw(10,(v.Tr-v.Tp)/v.z),u=v.qf/(PI*pw(v.dt,2)/4);return{Q:Q,tp:Q/v.P,tU:v.m*v.cp*1000/(v.U*v.A)*ln((v.Ts-v.Ti)/(v.Ts-v.Tp)),Dt:Dt,F:Dt*v.n,st:Q/(v.xq*v.ls),ef:(v.Treg-v.Ti)/(v.Tp-v.Ti)*100,vel:u,len:u*v.th}}}
+];
+
+var SY=[{F:"F",xf:"xF",xp:"xP",Tf:"TF",Tb:"Tb",cp:"cp",ls:"λs",Ts:"Ts",U:"U",P:"P",E:"E",Q:"Q̇",S:"ṁs",eco:"SE",A:"A"},
+{Q:"Q̇",U:"U",h1:"Th,in",h2:"Th,out",c1:"Tc,in",c2:"Tc,out",Ap:"Ap",d:"d",n:"nt",mh:"ṁh",cph:"cp,h",cpc:"cp,c",hi:"hc,i",ho:"hc,o",xw:"xw",kw:"kw",Rf:"Rf",a:"ΔT₁",b:"ΔT₂",L:"LMTD",A:"A",N:"Np",len:"ℓ",Qh:"Q̇hot",mc:"ṁc",Uc:"Ucalc"},
+{W:"m₁",Mi:"M₁",Mf:"M₂",A:"A",Rc:"Rc",Xc:"Xc",Xe:"Xe",V0:"V₁",V:"V₂",Wd:"md",Wr:"mr",cv:"M | X",bf:"B₁",bd:"B₂",cvr1:"X",cvr2:"M",Xi:"X₁",Xf:"X₂",w1:"mw₁",w2:"mw₂",Wp:"m₂",Wrem:"mw",tc:"tc",tf:"tf",tt:"t",dr:"DR",yl:"Y",sh:"SV",rr:"RR"},
+{v1:"x₁",v2:"x₂",T2:"Tdb₂",RH3:"φ₃",T3:"Tdb₃",dh:"Δh",dW:"ΔW"},
+{m:"m",cp:"cp",Ti:"Ti",Tf:"Tfin",t:"treq",cap:"Q̇cap",h1:"h₁",h2:"h₂",h4:"h₄",dT:"ΔT",q:"q″",hi:"hc,i",ho:"hc,o",xi:"x",Aw:"A",Q:"Q",ld:"Q̇",md:"ṁr",Wk:"Ẇ",cop:"COP",tm:"t",x:"xreq",U:"U",Qw:"Q̇w",TR:"TR"},
+{m:"m",cpu:"cp,u",cpf:"cp,f",Ti:"Ti",Tf:"Tfp",Tfn:"Tst",Lp:"λf",a:"a",Ta:"T∞",h:"hc",k:"k",rho:"ρ",Q1:"Q₁",Q2:"Q₂",Q3:"Q₃",Qt:"Q",t:"t",ld:"Q̇"},
+{L:"r₀",k:"k",rho:"ρ",cp:"cp",h:"hc",Ti:"Ti",Tinf:"T∞",t:"t",rr:"r/r₀",Tt:"Tt",Bi:"Bi",al:"α",Fo:"Fo",l:"λ₁",th0:"θ₀",Tc:"T₀",Tp:"T(r)",tt:"tT"},
+{mu:"μ",rp:"r′",S:"S",Lm:"L",A:"A",dP:"ΔP",V:"V",q:"qf",Lc:"Lc",R:"R",K:"K",t:"t",qf:"qf,0",qv:"qf(V)",dP2:"ΔP"},
+{m:"m",cp:"cp",Ti:"Ti",Tp:"Tp",P:"Q̇h",U:"U",A:"A",Ts:"Ts",D:"D",Tr:"Tref",z:"z",n:"n",ls:"λs",xq:"xs",Treg:"Treg",qf:"V̇",dt:"d",th:"th",Q:"Q",tp:"t",tU:"t",Dt:"D(T)",F:"F",st:"ms",ef:"η",vel:"u",len:"ℓ"}];
+(function(){var n={T:"Tdb",RH:"φ",W:"W",Twb:"Twb",Tdp:"Tdp",h:"h",v:"v"};for(var i=1;i<=3;i++)PK.forEach(function(k){SY[3][k+i]=n[k]+["₁","₂","₃"][i-1]})})();
+function symB(e,id){var s=(LY[cur]&&LY[cur].sym&&LY[cur].sym[id])||(SY[cur]||{})[id];if(s&&s!="—")e.appendChild(el("span",{class:"sy"},s))}
+/* ---------- layout helpers ---------- */
+function lay(i){return LY[i]||(LY[i]={ord:[],hid:[],lab:{},un:{},def:{},sym:{}})}
+function srt(a,L){return a.map(function(x,i){return[x,i]}).sort(function(p,q){var i=L.ord.indexOf(p[0][0]),j=L.ord.indexOf(q[0][0]);return(i<0?999+p[1]:i)-(j<0?999+q[1]:j)}).map(function(p){return p[0]})}
+function lb(L,x){return L.lab[x[0]]||x[1]}
+function mv(id,dir,grp){var L=lay(cur),m=M[cur],a=srt(m[grp],L).map(function(x){return x[0]}),i=a.indexOf(id),j=i+dir;if(j<0||j>=a.length)return;a.splice(j,0,a.splice(i,1)[0]);var other=srt(m[grp=="f"?"o":"f"],L).map(function(x){return x[0]});L.ord=a.concat(other);render()}
+function edt(id,grp){var L=lay(cur),x=M[cur][grp].filter(function(y){return y[0]==id})[0],n=prompt(U("ename"),lb(L,x));if(n){L.lab[id]=n}var sy0=(L.sym&&L.sym[id])||(SY[cur]||{})[id]||"",sy=prompt("Symbol",sy0);if(sy!=null){(L.sym=L.sym||{})[id]=sy}
+ var u=prompt(U("eunit"),L.un[id]!=null?L.un[id]:(grp=="f"?x[3]:x[2]));if(u!=null)L.un[id]=u;
+ if(grp=="f"&&!x[4]){var d=prompt(U("edef")+(x[3]==="s"?" (s)":""),L.def[id]!=null?L.def[id]:x[2]);if(d!=null&&d!==""&&!isNaN(+d))L.def[id]=+d}render()}
+function hid(id){var L=lay(cur),i=L.hid.indexOf(id);if(i<0)L.hid.push(id);else L.hid.splice(i,1);render()}
+function ctl(id,grp){var e=document.createElement("span");e.className="ed";[["↑",function(){mv(id,-1,grp)}],["↓",function(){mv(id,1,grp)}],["✎",function(){edt(id,grp)}],["👁",function(){hid(id)}]].forEach(function(b){var s=document.createElement("span");s.textContent=b[0];s.onclick=function(ev){ev.stopPropagation();b[1]()};e.appendChild(s)});return e}
+function tfmt(s){var u=TO;if(u=='auto')u=s<120?'s':s<7200?'min':'h';return fmt(s/FACT[u])+' '+u}
+function fmt(x){if(typeof x=="string")return x;if(x==null||!isFinite(x))return"—";var a=Math.abs(x);return a!==0&&(a<0.001||a>=1e7)?x.toExponential(3):(Math.round(x*1000)/1000).toLocaleString("en")}
+function el(t,p,h){var e=document.createElement(t);for(var k in p||{})e.setAttribute(k,p[k]);if(h!=null)e.textContent=h;return e}
+
+/* ---------- solution mind map ---------- */
+var DEP=[
+{P:["F","xf","xp"],E:["F","P"],Q:["F","cp","Tb","Tf","E","lw"],S:["Q","ls"],eco:["E","S"],A:["Q","U","Ts","Tb"]},
+{a:["fl","h1","c2","c1"],b:["fl","h2","c1","c2"],L:["a","b"],A:["Q","U","L"],N:["A","Ap"],len:["A","d","n"],Qh:["mh","cph","h1","h2"],mc:["Q","cpc","c2","c1"],Uc:["hi","xw","kw","Rf","ho"]},
+{Xi:["Mi"],Xf:["Mf"],cvr1:["cv"],cvr2:["cv"],w1:["bf","Mi","Mf"],w2:["bd","Mi","Mf"],Wp:["W","Mi","Mf"],Wrem:["W","Wp"],tc:["W","Mi","Xi","Xc","A","Rc"],tf:["W","Mi","Xc","Xe","Xf","A","Rc"],tt:["tc","tf"],dr:["W","Wp"],yl:["Wp","W"],sh:["V0","V"],rr:["Wr","Wd"]},
+{},
+{Q:["m","cp","Ti","Tf"],ld:["Q","t"],md:["ld","h1","h4"],Wk:["md","h2","h1"],cop:["ld","Wk"],tm:["Q","cap"],x:["dT","q","hi","ho","kins"],U:["hi","xi","ho","kins"],Qw:["U","Aw","dT"],TR:["ld","tr"]},
+{Q1:["m","cpu","Ti","Tf"],Q2:["m","Lp"],Q3:["m","cpf","Tf","Tfn"],Qt:["Q1","Q2","Q3"],t:["rho","Lp","Tf","Ta","sh","a","h","k"],ld:["Qt","t"]},
+{Bi:["h","L","k"],reg:["Bi"],al:["k","rho","cp"],Fo:["al","t","L"],l:["sh","Bi"],th0:["l","Fo","sh"],Tc:["Ti","Tinf","th0"],Tp:["th0","Ti","Tinf","l","rr","sh"],tt:["Tt","Tinf","Ti","l","al","L","sh"]},
+{Lc:["S","V","A"],R:["mu","rp","Lc","Lm"],K:["mu","rp","S"],t:["K","V","A","dP","mu","rp","Lm"],qf:["A","dP","R"],qv:["A","dP","K","V"],dP2:["K","q","V","A","mu","rp","Lm"]},
+{Q:["m","cp","Tp","Ti"],tp:["Q","P"],tU:["m","cp","U","A","Ts","Ti","Tp"],Dt:["D","Tr","Tp","z"],F:["n","Dt"],st:["Q","xq","ls"],ef:["Treg","Ti","Tp"],vel:["qf","dt"],len:["vel","th"]}];
+(function(){var a=["p1","v1","p2","v2"],pd=function(v){return a.concat(v.pr==0||v.pr==1?["pr","T2"]:v.pr==2?["pr","T2","RH3"]:v.pr==3?["pr","T2","T3"]:["pr","RH3"])};
+ for(var i=1;i<=3;i++)PK.forEach(function(k){DEP[3][k+i]=i==1?a:pd});DEP[3].dh=pd;DEP[3].dW=pd})();
+var CS={lw:"λv",kins:"kins",tr:"TR",patm:"Patm"};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function subst(t,v,r){return t.replace(/\{(\w+)\}/g,function(_,k){var q=k in v?v[k]:r[k];return q==null?"?":fmt(+q==q?+q:q)})}
+function symOf(mi,id){var L=lay(mi);return(L.sym&&L.sym[id])||(SY[mi]||{})[id]||""}
+function isOutId(mi,id){return M[mi].o.some(function(x){return x[0]==id})}
+function expd(mi,id){return isOutId(mi,id)&&!M[mi].f.some(function(x){return x[0]==id})}
+function dps(mi,id,v){var d=DEP[mi][id];if(typeof d=="function")d=d(v);if(!d){var o=M[mi].o.filter(function(x){return x[0]==id})[0],a=[];(o?o[3]:"").replace(/\{(\w+)\}/g,function(_,k){if(k!=id&&a.indexOf(k)<0)a.push(k)});d=a}return d}
+function ninfo(mi,id,v,r,asOut){var m=M[mi],L=lay(mi),f=m.f.filter(function(x){return x[0]==id})[0],o=m.o.filter(function(x){return x[0]==id})[0],x=asOut?(o||f):(f||o);
+ if(!x)return{id:id,kind:"c",name:CL[id]?S(CL[id]):id,sym:CS[id]||id,val:C[id]!=null?fmt(C[id]):""};
+ var out=asOut||(!f&&o),val,un;
+ if(out){val=r[id];un=L.un[id]!=null?L.un[id]:x[2];val=val==null?"":(x[2]==="s"&&typeof val=="number"?tfmt(val):fmt(val)+(un?" "+un:""))}
+ else{val=v[id];un=L.un[id]!=null?L.un[id]:x[3];val=x[4]?S(x[4][val]||""):(x[3]==="s"?fmt(val)+" s":fmt(val)+(un?" "+un:""))}
+ return{id:id,kind:out?"o":"i",name:S(lb(L,x)),sym:symOf(mi,id),val:val}}
+function mtree(mi,id,v,r,d,path){var n=ninfo(mi,id,v,r,d==0);n.ch=[];
+ if(d==0||(d<2&&expd(mi,id))){dps(mi,id,v).forEach(function(k){if(path.indexOf(k)<0&&k!=id)n.ch.push(mtree(mi,k,v,r,d+1,path.concat(id)))})}else if(expd(mi,id))n.more=1;return n}
+function mrow(n,d,st){n.d=d;if(!n.ch.length){n.y=st.y;st.y+=1}else{n.ch.forEach(function(c){mrow(c,d+1,st)});n.y=(n.ch[0].y+n.ch[n.ch.length-1].y)/2}}
+function mdraw(n,o,W){var NW=140,NH=46,GX=42,x=10+n.d*(NW+GX),y=6+n.y*56,k=n.kind,root=n.d==0,t=function(a,n2){a=String(a);return a.length>n2?a.slice(0,n2-1)+"…":a};
+ var sd=root?"var(--ac)":k=="o"?"var(--wn)":k=="c"?"var(--mu)":"var(--ac)",fl=root?"var(--ac)":"var(--card)",tx=root?"#fff":"var(--tx)",mu=root?"#e6fff7":"var(--mu)";
+ n.ch.forEach(function(c){var x2=10+c.d*(NW+GX),y2=6+c.y*56,xm=(x+NW+x2)/2;o.p+='<path d="M'+(x+NW)+' '+(y+NH/2)+' C'+xm+' '+(y+NH/2)+' '+xm+' '+(y2+NH/2)+' '+x2+' '+(y2+NH/2)+'" fill="none" stroke="var(--mu)" stroke-opacity=".55" stroke-width="1.6"/>'});
+ o.n+='<g><title>'+esc(n.name+(n.val?": "+n.val:""))+'</title><rect x="'+x+'" y="'+y+'" width="'+NW+'" height="'+NH+'" rx="10" fill="'+fl+'" stroke="'+sd+'" stroke-width="'+(root?0:1.6)+'"'+(k=="c"?' stroke-dasharray="4 3"':"")+'/><text x="'+(x+NW/2)+'" y="'+(y+14)+'" font-size="9" text-anchor="middle" fill="'+mu+'">'+esc(t(n.name,24))+'</text><text x="'+(x+NW/2)+'" y="'+(y+32)+'" font-size="11.5" font-weight="700" text-anchor="middle" fill="'+tx+'">'+esc(t((n.sym?n.sym+(n.val?" = ":""):"")+n.val,22))+(n.more?" ▸":"")+'</text></g>';
+ n.ch.forEach(function(c){mdraw(c,o,W)})}
+function msteps(mi,id,v,r,seen,out,ins){dps(mi,id,v).forEach(function(k){if(expd(mi,k)){if(seen.indexOf(k)<0){seen.push(k);msteps(mi,k,v,r,seen,out,ins)}}else if(ins.indexOf(k)<0)ins.push(k)});out.push(id)}
+function mm(mi,id,v,r){try{var root=mtree(mi,id,v,r,0,[]),st={y:0};mrow(root,0,st);var md=0;(function w(n){md=Math.max(md,n.d);n.ch.forEach(w)})(root);
+ var o={p:"",n:""};mdraw(root,o);var W=20+(md+1)*140+md*42,H=st.y*56+8,h='<div class="gv"><b>'+esc(S("Solution map|خريطة الحل"))+'</b> — <span style="color:var(--ac)">▭</span> '+esc(S("input|مُدخل"))+' · <span style="color:var(--wn)">▭</span> '+esc(S("computed first|يُحسب أولًا"))+' · <span>▭ - -</span> '+esc(S("constant|ثابت"))+'</div><div class="ch"><svg viewBox="0 0 '+W+' '+H+'" style="min-width:'+Math.min(W,520)+'px">'+o.p+o.n+'</svg></div>';
+ var seen=[id],ord=[],ins=[];msteps(mi,id,v,r,seen,ord,ins);
+ var g=ins.map(function(k){var q=ninfo(mi,k,v,r,false);return esc((q.sym||q.name)+(q.val?" = "+q.val:""))}).join(" ، ");
+ h+='<ol class="mms"><li>'+esc(S("Given|المعطيات"))+': '+g+'</li>';
+ ord.forEach(function(k,i){var q=ninfo(mi,k,v,r,true),o2=M[mi].o.filter(function(x){return x[0]==k})[0],l1=subst(o2[3].split("\n")[0],v,r);h+='<li>'+esc(S("Step|الخطوة")+" "+(i+1)+": "+q.name+" — "+l1+(q.val?"  →  "+q.val:""))+'</li>'});
+ return h+'</ol>'}catch(e){return""}}
+function render(){
+ var h=document.documentElement;h.lang=lang;h.dir=lang=="ar"?"rtl":"ltr";
+ document.getElementById("sub").textContent=U("sub");document.getElementById("ft").textContent=U("ft");
+ document.getElementById("lang").textContent=lang=="ar"?"English":"العربية";
+ document.getElementById("adm").textContent=isAdmin?U("ed"):"🔐 Admin";
+ document.getElementById("mode").textContent=isAdmin?U("ad")+(edit?" ✎":""):U("ro");
+ var nav=document.getElementById("nav");nav.textContent="";
+ M.forEach(function(m,i){var b=el("button",{class:i==cur?"on":""},S(m.n));b.onclick=function(){cur=i;render()};nav.appendChild(b)});
+ var m=M[cur],L=lay(cur),inp=document.getElementById("inp");inp.textContent="";inp.appendChild(el("h2",0,U("inp")+" — "+S(m.n)));
+ srt(m.f,L).forEach(function(f){var hd=L.hid.indexOf(f[0])>=0;if(hd&&!edit)return;var lab=el("label",{class:hd?"dim":""},S(lb(L,f)));symB(lab,f[0]);if(edit)lab.appendChild(ctl(f[0],"f"));inp.appendChild(lab);var r=el("div",{class:"row"+(hd?" dim":"")}),i,df=L.def[f[0]]!=null?L.def[f[0]]:f[2];
+  if(f[4]){i=el("select",{id:"f_"+f[0]});f[4].forEach(function(o,j){var op=el("option",{value:j},S(o));if(j==df)op.selected=true;i.appendChild(op)})}
+  else i=el("input",{id:"f_"+f[0],type:"number",step:"any",inputmode:"decimal",value:f[3]==="s"?+(df/FACT[tun(f[0])]).toPrecision(6):df});
+  i.oninput=i.onchange=calc;r.appendChild(i);if(f[3]==="s"){var ts=el("select",{id:"u_"+f[0],class:"tsel"});["s","min","h"].forEach(function(u){var op=el("option",{value:u},u);if(u==tun(f[0]))op.selected=true;ts.appendChild(op)});(function(ts,i,id){ts.onchange=function(){var o=tun(id),n=ts.value;i.value=+(parseFloat(i.value)*FACT[o]/FACT[n]).toPrecision(6);TUN[cur+':'+id]=n;calc()}})(ts,i,f[0]);r.appendChild(ts)}else r.appendChild(el("span",{class:"u"},L.un[f[0]]!=null?L.un[f[0]]:f[3]));inp.appendChild(r)});
+ calc();
+}
+function calc(){
+ var m=M[cur],L=lay(cur),v={},out=document.getElementById("out");
+ m.f.forEach(function(f){var e=document.getElementById("f_"+f[0]);v[f[0]]=e?parseFloat(e.value)*(f[3]==="s"?FACT[(document.getElementById("u_"+f[0])||{value:"s"}).value]:1):(L.def[f[0]]!=null?L.def[f[0]]:f[2])});
+ v.lw=C.lw;out.textContent="";out.appendChild(el("h2",0,U("out")));
+ if(m.o.some(function(o){return o[2]==="s"})){var tr=el("div",{class:"row"});tr.appendChild(el("span",{class:"u",style:"min-width:auto"},S("Results time unit|وحدة زمن النتائج")));var tsl=el("select",{class:"tsel"});[["auto","Auto|تلقائي"],["s","s|ثانية"],["min","min|دقيقة"],["h","h|ساعة"]].forEach(function(x){var op=el("option",{value:x[0]},S(x[1]));if(x[0]==TO)op.selected=true;tsl.appendChild(op)});tsl.onchange=function(){TO=tsl.value;calc()};tr.appendChild(tsl);out.appendChild(tr)}
+ var r;try{r=m.c(v)||{}}catch(e){r={}}
+ if(r.err)out.appendChild(el("div",{class:"er"},lang=="ar"?"تعذر حساب الحالة من الخاصيتين المحددتين (اختر خاصيتين مختلفتين وقيمًا ممكنة)":"Cannot solve the state from these two properties (pick two different, feasible properties)"));
+ srt(m.o,L).forEach(function(o){var hd=L.hid.indexOf(o[0])>=0;if(hd&&!edit)return;var val=r[o[0]];if(val==null||(typeof val=="number"&&!isFinite(val)))return;
+  var d=el("div",{class:"res"+(hd?" dim":"")}),nm=el("span",0,S(lb(L,o)));symB(nm,o[0]);nm.appendChild(el("i",0," ƒ 🗺"));if(edit)nm.appendChild(ctl(o[0],"o"));d.appendChild(nm);var tm=o[2]==="s"&&typeof val=="number",bb=el("b",0,tm?tfmt(val):fmt(val)+" "+(L.un[o[0]]!=null?L.un[o[0]]:o[2]));if(tm&&TO!="s"&&!(TO=="auto"&&val<120))bb.appendChild(el("small",0,"= "+fmt(val)+" s (SI)"));d.appendChild(bb);
+  var key=cur+o[0],box=null;d.onclick=function(){open[key]=!open[key];calc()};out.appendChild(d);
+  if(open[key]){out.appendChild(el("div",{class:"eqb"},o[3].replace(/\{(\w+)\}/g,function(_,k){var q=k in v?v[k]:r[k];return q==null?"?":fmt(+q==q?+q:q)})+(o[2]==="s"?"\n[SI: time in seconds; 1 min = 60 s, 1 h = 3600 s]":"")));var mmd=el("div",{class:"mm"});mmd.innerHTML=mm(cur,o[0],v,r);out.appendChild(mmd)}});
+ if(m.d){var c=el("div",{class:"ch"});c.innerHTML=m.d(v,r);out.appendChild(c)}
+}
+document.getElementById("lang").onclick=function(){lang=lang=="ar"?"en":"ar";try{localStorage.setItem("fpe-l",lang)}catch(e){}render()};
+
+/* ---------- admin ---------- */
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+var dlg=document.getElementById("dlg"),dbody=document.getElementById("dbody");
+document.getElementById("adm").onclick=function(){isAdmin?panel():login();dlg.showModal()};
+function login(){dbody.textContent="";dbody.appendChild(el("h2",0,U("login")));
+ var u=el("input",{placeholder:U("user"),autocomplete:"username"}),p=el("input",{type:"password",placeholder:U("pass"),autocomplete:"current-password"}),er=el("div",{class:"er"}),b=el("button",{class:"pr"},U("enter"));
+ b.onclick=async function(){if(u.value.trim().toLowerCase()==USER&&await sha(p.value)==HASH){isAdmin=true;dlg.close();render()}else er.textContent=U("bad")};
+ [u,el("br"),p,b,er].forEach(function(x){dbody.appendChild(x)})}
+function panel(){dbody.textContent="";dbody.appendChild(el("h2",0,U("ed")));var ins={},msg=el("div",{class:"er"});
+ for(var k in CL){dbody.appendChild(el("label",0,S(CL[k])));var i=el("input",{type:"number",step:"any",value:C[k]});ins[k]=i;dbody.appendChild(i)}
+ function btn(t,f,bg){var b=el("button",{class:"pr"},t);if(bg)b.style.background=bg;b.onclick=f;dbody.appendChild(b)}
+ btn(U("save"),async function(){var n={};for(var k in ins)n[k]=parseFloat(ins[k].value);C=n;calc();try{persist();msg.style.color="var(--ac)";msg.textContent=U("saved")}catch(e){msg.style.color="";msg.textContent=U("nosave")}});
+ dbody.appendChild(el("br"));
+ btn(U("lay"),function(){edit=!edit;dlg.close();render()},"#2b6cb0");
+ btn(U("sl"),async function(){try{persist();msg.style.color="var(--ac)";msg.textContent=U("saved")}catch(e){msg.style.color="";msg.textContent=U("nosave")}});
+ btn(U("rl"),function(){LY={};render()},"var(--wn)");btn(U("exp"),function(){var t=JSON.stringify({constants:C,layout:LY});try{navigator.clipboard.writeText(t)}catch(e){}var b=new Blob([t],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="settings.json";a.click();msg.style.color="var(--ac)";msg.textContent=U("expd")},"#2b6cb0");btn(U("out_"),function(){isAdmin=false;edit=false;dlg.close();render()},"var(--mu)");dbody.appendChild(msg)}
+render();
+function persist(){localStorage.setItem("fpe-settings",JSON.stringify({constants:C,layout:LY}))}
+(function(){var d={};try{var e=document.getElementById("fpe-settings");if(e)d=JSON.parse(e.textContent||"{}")||{}}catch(x){}
+try{var l=JSON.parse(localStorage.getItem("fpe-settings")||"null");if(l)d=l}catch(x){}
+if(d.constants)C=Object.assign({},D,d.constants);if(d.layout)LY=d.layout;render()})();
+</script>
+</body>
+</html>
